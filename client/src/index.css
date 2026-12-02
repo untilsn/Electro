@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   1. BIẾN CHO SHADCN/UI (shadcn đọc các biến này)
+   ========================================================= */
+:root {
+  --background: #ffffff;
+  --foreground: #333333;
+
+  --card: #ffffff;
+  --card-foreground: #333333;
+
+  --popover: #ffffff;
+  --popover-foreground: #333333;
+
+  --primary: #fcb941;
+  --primary-foreground: #333333; /* chữ đậm trên nền vàng để đủ tương phản */
+
+  --secondary: #f4f4f4;
+  --secondary-foreground: #333333;
+
+  --muted: #f1f3f5;
+  --muted-foreground: #999999;
+
+  --accent: #fff8e1;
+  --accent-foreground: #333333;
+
+  --destructive: #ef837b;
+
+  --border: #ebebeb;
+  --input: #d7d7d7;
+  --ring: #fcb941;
+}
+
+/* Map biến shadcn -> class Tailwind (bg-background, text-primary, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* =========================================================
+   2. THEME RIÊNG CỦA DỰ ÁN (chuyển từ tailwind.config.js)
+   ========================================================= */
+@theme {
+  /* Font: dùng chung một họ Be Vietnam Pro (hỗ trợ tiếng Việt tốt nhất).
+     Heading tách biến riêng để sau này muốn đổi font chỉ cần sửa 1 dòng. */
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* PRIMARY BRAND – vàng cam (--color-primary được khai báo ở trên) */
+  --color-primary-hover: #f5a623;
+  --color-primary-active: #e69500;
+  --color-primary-dark: #c96a00;
+  --color-primary-light: #fff8e1;
+
+  /* SUCCESS */
+  --color-success: #a6c76c;
+  --color-success-hover: #94b85a;
+  --color-success-light: #f5faf0;
+
+  /* DANGER */
+  --color-danger: #ef837b;
+  --color-danger-hover: #ec6a60;
+  --color-danger-light: #fef0ef;
+
+  /* GRAY SCALE 50 → 1000 */
+  --color-gray-50: #ffffff;
+  --color-gray-100: #fafafa;
+  --color-gray-200: #f4f4f4;
+  --color-gray-300: #ebebeb;
+  --color-gray-400: #cccccc;
+  --color-gray-500: #999999;
+  --color-gray-600: #777777;
+  --color-gray-700: #666666;
+  --color-gray-800: #333333;
+  --color-gray-900: #212529;
+  --color-gray-1000: #191919;
+
+  /* BACKGROUND & SURFACE  ->  bg-bg-body, bg-bg-page, ... */
+  --color-bg-body: #1e1e2d;
+  --color-bg-page: #f4f7ff;
+  --color-bg-white: #ffffff;
+  --color-bg-surface: #f8f9fa;
+  --color-bg-light: #f4f4f4;
+  --color-bg-muted: #f1f3f5;
+  --color-bg-hover: #f8f9fa;
+
+  /* TEXT  ->  text-text-body, text-text-muted, ... */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-text-muted: #999999;
+  --color-text-body: #333333;
+  --color-text-inverse: #ffffff;
+
+  /* BORDER  ->  border-border (từ --color-border), border-border-light, ... */
+  --color-border-light: #d7d7d7;
+  --color-border-dark: #444444;
+  --color-border-yellow: #fcb941;
+
+  /* YELLOW ACCENT */
+  --color-yellow: #fcb941;
+  --color-yellow-dark: #c96a00;
+  --color-yellow-accent: #ef837b;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 10px 40px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.25);
+  --shadow-item: 0 5px 15px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+  /* BORDER RADIUS: giao diện vuông vức (flat) -> toàn bộ thang bo góc = 0.
+     Muốn bo cho riêng một phần tử thì dùng `rounded-full` hoặc `rounded-[8px]` tại chỗ. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius: 0; /* class "rounded" */
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+/* =========================================================
+   3. BASE
+   ========================================================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Heading dùng font phụ. Xóa khối này nếu chỉ muốn dùng class font-heading thủ công */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* =========================================================
+   4. UTILITY / COMPONENT DÙNG CHUNG (chuyển từ index.css cũ)
+   ========================================================= */
+/* Tailwind v4 vẫn sinh max-width theo breakpoint cho `container` có sẵn (tới 96rem ở ≥1536px),
+   nên phải khóa lại max-width ở từng breakpoint để container luôn tối đa 1280px (7xl). */
+@utility container {
+  @apply mx-auto w-full px-4;
+  max-width: var(--container-7xl);
+
+  @media (width >= 40rem) {
+    max-width: var(--container-7xl);
+  }
+  @media (width >= 48rem) {
+    max-width: var(--container-7xl);
+  }
+  @media (width >= 64rem) {
+    max-width: var(--container-7xl);
+  }
+  @media (width >= 80rem) {
+    max-width: var(--container-7xl);
+  }
+  @media (width >= 96rem) {
+    max-width: var(--container-7xl);
+  }
+}
+
+@utility bg-gradient {
+  @apply flex min-h-screen w-full items-center justify-center bg-linear-to-r from-[#fff6dd] to-[#fee2c5];
+}
+
+@utility grid-layout {
+  @apply my-10 grid grid-cols-12 gap-8;
+}
+
+@utility text-13px {
+  font-size: 13px;
+}
+
+/* Vé coupon: khoét hai nửa hình tròn ở mép giữa nửa trên và nửa dưới của vé (khía răng cưa).
+   Dùng mask nên khía là phần trong suốt thật sự, hợp với mọi màu nền. Mỗi lớp mask phủ một nửa chiều rộng. */
+@utility ticket-top {
+  --notch: 0.625rem;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+@utility ticket-bottom {
+  --notch: 0.625rem;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* Swiper navigation buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  @apply rounded-none! bg-transparent! p-6! text-gray-800! transition-all! duration-300! hover:bg-gray-400/50! hover:text-gray-800!;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  @apply right-3! text-xl!;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-500/25;
+}
+
+/* =========================================================
+   5. NỘI DUNG BÀI VIẾT (HTML từ trình soạn thảo)
+   ========================================================= */
+@layer components {
+  .blog-content {
+    @apply text-[15px] leading-7 text-gray-700;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-content > * + * {
+    @apply mt-5;
+  }
+
+  .blog-content h1,
+  .blog-content h2,
+  .blog-content h3,
+  .blog-content h4 {
+    @apply mt-8 font-medium text-gray-800;
+  }
+
+  .blog-content h1 {
+    @apply text-3xl;
+  }
+  .blog-content h2 {
+    @apply text-2xl;
+  }
+  .blog-content h3 {
+    @apply text-xl;
+  }
+  .blog-content h4 {
+    @apply text-lg;
+  }
+
+  .blog-content a {
+    @apply text-primary-hover underline-offset-4 hover:underline;
+  }
+
+  .blog-content ul {
+    @apply list-disc pl-6;
+  }
+  .blog-content ol {
+    @apply list-decimal pl-6;
+  }
+  .blog-content li + li {
+    @apply mt-2;
+  }
+
+  .blog-content blockquote {
+    @apply border-l-4 border-primary bg-gray-100 px-6 py-5 text-gray-600 italic;
+  }
+
+  .blog-content img {
+    @apply h-auto max-w-full;
+  }
+
+  .blog-content figcaption {
+    @apply mt-2 text-center text-sm text-gray-500;
+  }
+
+  .blog-content hr {
+    @apply my-8 border-border;
+  }
+
+  .blog-content pre {
+    @apply overflow-x-auto bg-gray-200 p-4 text-sm;
+  }
+
+  .blog-content table {
+    @apply block w-full overflow-x-auto border-collapse text-sm;
+  }
+  .blog-content th,
+  .blog-content td {
+    @apply border border-border px-3 py-2 text-left;
+  }
+  .blog-content th {
+    @apply bg-gray-100 font-medium text-gray-800;
+  }
+}

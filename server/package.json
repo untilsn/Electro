@@ -1,0 +1,51 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed:category": "node src/seeds/category.seed.js",
+    "seed:brand": "node src/seeds/brand.seed.js",
+    "seed:product": "node src/seeds/product.seed.js",
+    "seed:demo": "node src/seeds/demo.seed.js",
+    "seed:coupon": "node src/seeds/coupon.seed.js",
+    "seed:admin": "node src/seeds/admin.seed.js",
+    "seed:blog": "node src/seeds/blog.seed.js",
+    "seed:image": "node src/seeds/image.seed.js",
+    "seed": "node src/seeds/category.seed.js && node src/seeds/brand.seed.js && node src/seeds/product.seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.10.0",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@google/genai": "^3.6.1",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.0.0",
+    "express-session": "^1.18.2",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "latinize": "^2.0.0",
+    "mongoose": "^9.2.3",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.12",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "sanitize-html": "^2.18.1",
+    "slugify": "^1.6.6",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

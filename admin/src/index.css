@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   1. BẢNG MÀU ADMIN (riêng, không dùng màu vàng của client)
+
+   Quy tắc 60 / 30 / 10
+   - 60%  nền & bề mặt trung tính : --background, --card, --sidebar
+   - 30%  màu chính (Violet)      : --primary  -> nav đang chọn, nút chính, biểu đồ chủ đạo
+   - 10%  màu nhấn (Coral)        : --secondary -> badge, chấm thông báo, series phụ
+
+   Dark là theme mặc định (theo thiết kế). Light đổi sang cùng họ màu nhưng
+   đậm hơn một chút để đủ tương phản trên nền trắng.
+   ========================================================= */
+:root {
+  /* ----- Light ----- */
+  --background: #f4f5f9;
+  --foreground: #14151a;
+
+  --card: #ffffff;
+  --card-foreground: #14151a;
+  --popover: #ffffff;
+  --popover-foreground: #14151a;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14151a;
+
+  --primary: #6a5ff0; /* Violet – đậm hơn bản dark để chữ trắng đạt AA */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f2693f; /* Coral */
+  --secondary-foreground: #ffffff;
+
+  --muted: #eceef4; /* nền hover / ô input nhạt */
+  --muted-foreground: #6b7280;
+
+  --accent: #e9e7ff; /* nền nav đang chọn */
+  --accent-foreground: #4a3fd6;
+
+  --border: #e3e5ee;
+  --input: #d9dce8;
+  --ring: #6a5ff0;
+
+  /* Trạng thái */
+  --success: #12a37a;
+  --warning: #d98a06;
+  --danger: #e5484d;
+
+  /* Biểu đồ */
+  --chart-1: #6a5ff0;
+  --chart-2: #f2693f;
+  --chart-3: #f2b01e;
+  --chart-grid: #e6e8f0;
+
+  --radius: 1rem;
+  --shadow-card: 0 1px 2px rgb(20 21 26 / 0.04), 0 8px 24px rgb(20 21 26 / 0.05);
+}
+
+.dark {
+  /* ----- Dark (mặc định) ----- */
+  --background: #111416;
+  --foreground: #f8fafc;
+
+  --card: #202126; /* Surface */
+  --card-foreground: #f8fafc;
+  --popover: #202126;
+  --popover-foreground: #f8fafc;
+
+  --sidebar: #202126;
+  --sidebar-foreground: #f8fafc;
+
+  --primary: #8b82ff; /* Primary Violet */
+  --primary-foreground: #111416; /* chữ tối trên nền violet: tương phản ~5.9:1 */
+
+  --secondary: #ff875f; /* Secondary Coral */
+  --secondary-foreground: #111416;
+
+  --muted: #2a2b32;
+  --muted-foreground: #9298a3; /* Muted */
+
+  --accent: #2c2b3d; /* violet mờ cho nav đang chọn */
+  --accent-foreground: #f8fafc;
+
+  --border: #2c2d35;
+  --input: #34353e;
+  --ring: #8b82ff;
+
+  --success: #34d399;
+  --warning: #fbbf4b;
+  --danger: #f4625f;
+
+  --chart-1: #8b82ff;
+  --chart-2: #ff875f;
+  --chart-3: #fbbf4b;
+  --chart-grid: #2a2b32;
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
+}
+
+/* Map biến -> class Tailwind (bg-background, text-primary, border-border, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-grid: var(--chart-grid);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+
+  --shadow-card: var(--shadow-card);
+}
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /*
+   * Không bao giờ hiện scrollbar ngang ở cấp toàn trang: bảng rộng chỉ được cuộn trong khung
+   * của nó (DataTable), phần tràn ra ngoài bị cắt. Đặt trên <html> (không phải <body>) để
+   * scroll dọc vẫn là của trình duyệt -> header / sidebar `sticky` hoạt động bình thường.
+   */
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Đổi theme mượt (chỉ áp lên màu, không ảnh hưởng animation khác) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    fill 0.25s ease,
+    stroke 0.25s ease !important;
+}
+
+/* Scrollbar mảnh, ăn theo theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--input);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
