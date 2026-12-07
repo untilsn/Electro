@@ -15,6 +15,7 @@ import {
   categoryRouter,
 } from "./modules/category.router.js";
 import { adminCouponRouter, couponRouter } from "./modules/coupon.router.js";
+import { adminDashboardRouter } from "./modules/dashboard.router.js";
 import { adminProductRouter, productRouter } from "./modules/product.router.js";
 import { adminOrderRouter, orderRouter } from "./modules/order.router.js";
 import { paymentRouter } from "./modules/payment.router.js";
@@ -48,6 +49,7 @@ mainRouter.use("/api/admin/coupons", adminCouponRouter);
 mainRouter.use("/api/admin/orders", adminOrderRouter);
 mainRouter.use("/api/admin/users", adminUserRouter);
 mainRouter.use("/api/admin/conversations", adminConversationRouter);
+mainRouter.use("/api/admin/dashboard", adminDashboardRouter);
 mainRouter.use("", (req, res, next) => {
   next(
     new AppError(404, `Không tìm thấy route: ${req.method} ${req.originalUrl}`),

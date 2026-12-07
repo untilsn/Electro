@@ -59,7 +59,7 @@ const CouponBox = ({ coupon, pending, onApply, onRemove }: CouponBoxProps) => {
       ) : (
         <>
           <p className="text-sm font-light text-gray-500">
-            Nhập mã giảm giá (nếu có) để được giảm giá cho đơn hàng của bạn. Mã cần nằm trong{" "}
+            Nhập mã giảm giá để giảm giá cho đơn hàng. dùng{" "}
             <Link
               to={PATHS.profileCoupons}
               className="font-medium text-primary-dark underline-offset-4 hover:underline"

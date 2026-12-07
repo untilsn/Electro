@@ -1,7 +1,9 @@
+import type { OrderStatus, PaymentMethod } from "@/types/order";
+
 export type KpiTone = "primary" | "secondary" | "warning" | "danger";
 
 export interface DashboardKpi {
-  id: "orders" | "sales" | "sessions" | "averageOrder";
+  id: "orders" | "sales" | "customers" | "averageOrder";
   label: string;
   value: number;
   /** `currency` hiển thị theo VND, `number` hiển thị số thường */
@@ -13,22 +15,20 @@ export interface DashboardKpi {
   tone: KpiTone;
 }
 
+/** Doanh thu đã thu theo tháng: online = VNPay + chuyển khoản, cod = thanh toán khi nhận hàng */
 export interface MonthlySales {
   label: string;
   online: number;
-  offline: number;
+  cod: number;
 }
 
-export interface SalesDistribution {
-  online: number;
-  offline: number;
-  returns: number;
-}
-
-export type OrderStatus = "pending" | "shipping" | "received" | "cancelled";
+/** % doanh thu theo phương thức thanh toán (tổng = 100, hoặc toàn 0 khi chưa có doanh thu) */
+export type SalesDistribution = Record<PaymentMethod, number>;
 
 export interface RecentOrder {
   id: string;
+  /** Mã đơn hiển thị, vd "EL-2611301234" */
+  code: string;
   product: string;
   /** Ảnh sản phẩm (URL); thiếu hoặc lỗi thì hiện icon */
   image?: string | null;
@@ -45,6 +45,7 @@ export interface MonthlyCustomers {
 }
 
 export interface DashboardStats {
+  generatedAt: string;
   kpis: DashboardKpi[];
   sales: MonthlySales[];
   distribution: SalesDistribution;

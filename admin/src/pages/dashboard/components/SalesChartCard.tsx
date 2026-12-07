@@ -11,13 +11,13 @@ export default function SalesChartCard({ data }: { data: MonthlySales[] }) {
         <CardTitle>Doanh thu theo tháng</CardTitle>
         <div className="flex items-center gap-5">
           <LegendItem label="Online" dotClassName="bg-chart-1" />
-          <LegendItem label="Cửa hàng" dotClassName="bg-chart-2" />
+          <LegendItem label="COD" dotClassName="bg-chart-2" />
         </div>
       </CardHeader>
 
       <BarChart
-        data={data.map((m) => ({ label: m.label, a: m.online, b: m.offline }))}
-        names={["Online", "Cửa hàng"]}
+        data={data.map((m) => ({ label: m.label, a: m.online, b: m.cod }))}
+        names={["Online", "COD"]}
       />
     </Card>
   );

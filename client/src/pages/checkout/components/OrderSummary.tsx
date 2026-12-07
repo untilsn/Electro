@@ -144,10 +144,6 @@ const OrderSummary = ({
         )}
         {placing ? "Đang đặt hàng…" : "Đặt hàng"}
       </Button>
-
-      <p className="text-center text-xs font-light text-gray-500">
-        Bằng việc đặt hàng, bạn đồng ý với điều khoản mua hàng của cửa hàng.
-      </p>
     </aside>
   );
 };
