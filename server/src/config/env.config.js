@@ -8,13 +8,16 @@ const CHATBOT_PROVIDER = ["gemini", "anthropic"].includes((process.env.CHATBOT_P
 // Tên model đổi khá thường xuyên -> luôn có thể ghi đè bằng CHATBOT_MODEL trong .env
 const DEFAULT_CHATBOT_MODELS = { gemini: "gemini-3.5-flash-lite", anthropic: "claude-haiku-5-5" };
 
+const stripTrailingSlash = (url) => url.trim().replace(/\/+$/, "");
+
 const config = {
   PORT: process.env.PORT || 5000,
   // Số vòng salt của bcrypt (hỗ trợ cả SALT_ROUNDS lẫn SALT trong .env)
   SALT_ROUNDS: Number(process.env.SALT_ROUNDS || process.env.SALT) || 10,
   NODE_ENV: process.env.NODE_ENV || "development",
-  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
-  ADMIN_URL: process.env.ADMIN_URL || "http://localhost:4000",
+  // Bỏ dấu "/" ở cuối: nếu lỡ nhập thừa thì CORS và link redirect (VNPay, Google) vẫn đúng
+  CLIENT_URL: stripTrailingSlash(process.env.CLIENT_URL || "http://localhost:3000"),
+  ADMIN_URL: stripTrailingSlash(process.env.ADMIN_URL || "http://localhost:4000"),
   MONGO_DB: process.env.MONGO_DB,
   // Google OAuth - CHỈ dành cho client (admin chỉ đăng nhập bằng email + mật khẩu)
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || "",

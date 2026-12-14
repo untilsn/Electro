@@ -1,0 +1,64 @@
+# Render Blueprint (tùy chọn): New -> Blueprint -> chọn repo, Render tự tạo service "electro-server".
+# Các biến có sync: false sẽ được Render hỏi giá trị khi tạo (không lưu bí mật trong repo).
+services:
+  - type: web
+    name: electro-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    startCommand: pnpm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ACCESS_TOKEN_EXPIRES_IN
+        value: 15m
+      - key: REFRESH_TOKEN_EXPIRES_IN
+        value: 7d
+      - key: CLOUDINARY_BASE_FOLDER
+        value: electro
+      - key: VNPAY_URL
+        value: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+      - key: CHATBOT_PROVIDER
+        value: gemini
+      - key: CHATBOT_ENABLED
+        value: "true"
+      - key: MONGO_DB
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: ADMIN_URL
+        sync: false
+      - key: ACCESS_TOKEN_SECRET
+        sync: false
+      - key: REFRESH_TOKEN_SECRET
+        sync: false
+      - key: ACTION_TOKEN_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URL
+        sync: false
+      - key: EMAIL_CLIENT
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      - key: CLOUDINARY_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: VNPAY_TMN_CODE
+        sync: false
+      - key: VNPAY_HASH_SECRET
+        sync: false
+      - key: VNPAY_RETURN_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

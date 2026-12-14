@@ -50,6 +50,10 @@ mainRouter.use("/api/admin/orders", adminOrderRouter);
 mainRouter.use("/api/admin/users", adminUserRouter);
 mainRouter.use("/api/admin/conversations", adminConversationRouter);
 mainRouter.use("/api/admin/dashboard", adminDashboardRouter);
+// Render dùng route này để kiểm tra server còn sống (Health Check Path = /health)
+mainRouter.get(["/health", "/api/health"], (req, res) =>
+  res.status(200).json({ ok: true }),
+);
 mainRouter.use("", (req, res, next) => {
   next(
     new AppError(404, `Không tìm thấy route: ${req.method} ${req.originalUrl}`),
